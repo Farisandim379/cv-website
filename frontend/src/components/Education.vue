@@ -1,101 +1,63 @@
 <script setup>
-import { ref, onMounted } from 'vue';
-import axios from 'axios';
+import { ref } from 'vue';
 import SectionTitle from './SectionTitle.vue';
 
-// State untuk data, loading, dan error
-const educationHistory = ref([]);
-const isLoading = ref(true);
-const hasError = ref(false);
-
-// Fungsi untuk menentukan warna timeline
-const getTimelineColor = (index) => {
-  const colors = [
-    { border: 'border-violet-300', bg: 'bg-violet-500', text: 'text-violet-600', dot: 'bg-violet-100', shadow: 'shadow-violet-200' },
-    { border: 'border-emerald-300', bg: 'bg-emerald-500', text: 'text-emerald-600', dot: 'bg-emerald-100', shadow: 'shadow-emerald-200' },
-    { border: 'border-rose-300', bg: 'bg-rose-500', text: 'text-rose-600', dot: 'bg-rose-100', shadow: 'shadow-rose-200' },
-    { border: 'border-blue-300', bg: 'bg-blue-500', text: 'text-blue-600', dot: 'bg-blue-100', shadow: 'shadow-blue-200' }
-  ];
-  return colors[index % colors.length];
-};
-
-onMounted(async () => {
-  try {
-    const response = await axios.get('/api/education');
-    if (Array.isArray(response.data)) {
-      educationHistory.value = response.data;
-    } else {
-      throw new Error("Data pendidikan yang diterima bukan array");
-    }
-  } catch (error) {
-    console.error("Gagal mengambil data pendidikan:", error);
-    hasError.value = true;
-  } finally {
-    isLoading.value = false;
-  }
-});
+// DATA: Disesuaikan PERSIS dengan struktur backend (data.js)
+const educationHistory = ref([
+  {
+    id: 1,
+    period: '2023 - Sekarang',
+    institution: 'Universitas Amikom Yogyakarta',
+    major: 'S1 - Informatika'
+  },
+  {
+    id: 2,
+    period: '2019 - 2022',
+    institution: 'MAN 1 Salatiga',
+    major: 'MIPA'
+  },
+]);
 </script>
 
 <template>
-  <section id="pendidikan" class="py-24 bg-gradient-to-br from-slate-50 to-white">
+  <section id="education" class="py-24 bg-white">
     <div class="container mx-auto px-6">
-      <SectionTitle title="Riwayat Pendidikan" />
 
-      <!-- Tampilan Loading (Skeleton) -->
-      <div v-if="isLoading" class="mt-16 relative w-full max-w-4xl mx-auto">
-        <!-- ... (kode skeleton tetap sama) ... -->
+      <div class="max-w-3xl mx-auto mb-16 text-center">
+        <SectionTitle title="Riwayat Pendidikan" subtitle="Jejak akademis yang membentuk keahlian saya." />
       </div>
 
-      <!-- Tampilan Error -->
-      <div v-else-if="hasError" class="mt-16 text-center max-w-md mx-auto">
-        <!-- ... (kode error tetap sama) ... -->
-      </div>
+      <div class="max-w-3xl mx-auto relative">
 
-      <!-- Tampilan Konten Utama dengan STRUKTUR YANG DIPERBAIKI -->
-      <div v-else class="mt-16 relative w-full max-w-4xl mx-auto">
-        <!-- Garis timeline vertikal -->
-        <div class="absolute left-1/2 top-5 bottom-5 w-px bg-gray-200 -translate-x-1/2"></div>
+        <div class="absolute left-[19px] top-4 bottom-0 w-[2px] bg-slate-100"></div>
 
-        <!-- Perulangan untuk setiap item pendidikan -->
-        <div v-for="(edu, index) in educationHistory" :key="edu.id" class="relative mb-8 flex items-center">
-
-          <!-- KOLOM KIRI -->
-          <div class="w-1/2 pr-8">
-            <div v-if="index % 2 === 0" class="text-right">
-              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-lg hover:border-gray-200 hover:-translate-y-1">
-                <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold mb-3" :class="[getTimelineColor(index).text, getTimelineColor(index).dot]">
-                  {{ edu.period }}
-                </div>
-                <h3 class="text-xl font-bold text-gray-800 mb-1">{{ edu.institution }}</h3>
-                <p class="text-gray-600 font-medium">{{ edu.major }}</p>
-              </div>
-            </div>
+        <div
+          v-for="(item, index) in educationHistory"
+          :key="item.id"
+          class="relative pl-16 py-6 group first:pt-0 last:pb-0"
+        >
+          <div class="absolute left-0 top-7 w-10 h-10 bg-white border-2 border-slate-100 rounded-full flex items-center justify-center z-10 group-hover:border-orange-500 transition-colors duration-300">
+             <div class="w-3 h-3 bg-slate-300 rounded-full group-hover:bg-orange-500 group-hover:scale-125 transition-all duration-300"></div>
           </div>
 
-          <!-- Titik pada timeline -->
-          <div class="absolute left-1/2 w-10 h-10 rounded-full border-4 z-10 bg-white -translate-x-1/2 shadow-lg" :class="getTimelineColor(index).border">
-            <div class="w-full h-full rounded-full" :class="getTimelineColor(index).bg"></div>
-          </div>
+          <div class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 shadow-xl shadow-slate-200/40 hover:shadow-orange-100/50 hover:border-orange-200 transition-all duration-300 hover:-translate-y-1">
 
-          <!-- KOLOM KANAN -->
-          <div class="w-1/2 pl-8">
-            <div v-if="index % 2 !== 0" class="text-left">
-               <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-lg hover:border-gray-200 hover:-translate-y-1">
-                <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold mb-3" :class="[getTimelineColor(index).text, getTimelineColor(index).dot]">
-                  {{ edu.period }}
-                </div>
-                <h3 class="text-xl font-bold text-gray-800 mb-1">{{ edu.institution }}</h3>
-                <p class="text-gray-600 font-medium">{{ edu.major }}</p>
-              </div>
-            </div>
+            <span class="inline-block px-4 py-1.5 rounded-full bg-orange-50 text-orange-600 text-xs font-bold tracking-wide mb-4 border border-orange-100">
+              {{ item.period }}
+            </span>
+
+            <h3 class="text-2xl font-black text-slate-900 mb-1">
+              {{ item.institution }}
+            </h3>
+
+            <p v-if="item.major" class="text-slate-500 font-medium text-lg">
+              {{ item.major }}
+            </p>
           </div>
 
         </div>
+
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-/* Style tambahan bisa ditambahkan di sini jika perlu */
-</style>

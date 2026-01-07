@@ -1,82 +1,91 @@
 <script setup>
-import { ref, onMounted } from 'vue';
-import axios from 'axios';
+import { ref } from 'vue';
 import SectionTitle from './SectionTitle.vue';
 
-// State untuk data, loading, dan error
-const skills = ref([]);
-const isLoading = ref(true);
-const hasError = ref(false);
+// Data Skills dikelompokkan agar layout lebih rapi (mirip screenshot kamu sebelumnya)
+const skillCategories = ref([
+  {
+    id: 1,
+    title: 'Languages',
+    description: 'Bahasa pemrograman inti yang saya kuasai.',
+    items: [
+      { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
+      { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
+      { name: 'PHP', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg' },
+      { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' }
+    ]
+  },
+  {
+    id: 2,
+    title: 'Frameworks & Libs',
+    description: 'Tools modern untuk membangun aplikasi cepat.',
+    items: [
+      { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg' },
+      { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+      { name: 'Laravel', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg' },
+      { name: 'Tailwind', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' }
+    ]
+  },
+  {
+    id: 3,
+    title: 'Tools & Database',
+    description: 'Pendukung workflow dan manajemen data.',
+    items: [
+      { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
+      { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
+      { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
+      { name: 'VS Code', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg' },
 
-// Palet warna modern untuk setiap kartu skill
-const colorPalette = [
-  { bg: 'bg-violet-100', text: 'text-violet-800', border: 'border-violet-300', accent: 'bg-violet-500' },
-  { bg: 'bg-emerald-100', text: 'text-emerald-800', border: 'border-emerald-300', accent: 'bg-emerald-500' },
-  { bg: 'bg-rose-100', text: 'text-rose-800', border: 'border-rose-300', accent: 'bg-rose-500' },
-  { bg: 'bg-amber-100', text: 'text-amber-800', border: 'border-amber-300', accent: 'bg-amber-500' },
-  { bg: 'bg-blue-100', text: 'text-blue-800', border: 'border-blue-300', accent: 'bg-blue-500' },
-  { bg: 'bg-indigo-100', text: 'text-indigo-800', border: 'border-indigo-300', accent: 'bg-indigo-500' }
-];
-
-const getSkillColor = (index) => {
-  return colorPalette[index % colorPalette.length];
-};
-
-onMounted(async () => {
-  try {
-    const response = await axios.get('/api/skills');
-    // Memastikan data yang diterima adalah array sebelum di-assign
-    if (Array.isArray(response.data)) {
-      skills.value = response.data;
-    } else {
-      throw new Error("Data yang diterima bukan array");
-    }
-  } catch (error) {
-    console.error("Gagal mengambil data skills:", error);
-    hasError.value = true;
-  } finally {
-    isLoading.value = false;
+    ]
   }
-});
+]);
 </script>
 
 <template>
-  <section id="skill" class="py-24 bg-white">
+  <section id="skills" class="py-24 bg-white">
     <div class="container mx-auto px-6">
-      <SectionTitle title="Keahlian & Teknologi" />
 
-      <!-- Tampilan Loading (Skeleton) -->
-      <div v-if="isLoading" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-16">
-        <div v-for="n in 8" :key="n" class="bg-gray-100 rounded-2xl p-6 animate-pulse">
-          <div class="h-8 w-3/4 bg-gray-200 rounded-lg mb-4"></div>
-          <div class="h-4 w-1/2 bg-gray-200 rounded-lg"></div>
-        </div>
+      <div class="max-w-3xl mx-auto mb-16 text-center">
+        <SectionTitle title="Keahlian & Teknologi" subtitle="Tech stack yang saya gunakan untuk membangun produk." />
       </div>
 
-      <!-- Tampilan Error -->
-      <div v-else-if="hasError" class="mt-16 text-center bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative">
-        <strong class="font-bold">Oops!</strong>
-        <span class="block sm:inline"> Terjadi kesalahan saat memuat data keahlian.</span>
-      </div>
+      <div class="grid md:grid-cols-3 gap-8">
 
-      <!-- Tampilan Konten Utama -->
-      <div v-else class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-16">
         <div
-          v-for="(skill, index) in skills"
-          :key="skill.name"
-          class="relative p-6 rounded-2xl border transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl"
-          :class="[getSkillColor(index).bg, getSkillColor(index).border, `hover:shadow-[${getSkillColor(index).accent}]/20`]"
+          v-for="category in skillCategories"
+          :key="category.id"
+          class="group bg-slate-900 rounded-[2.5rem] p-8 md:p-10 border border-slate-800 hover:border-orange-500 transition-all duration-300 hover:shadow-2xl hover:shadow-orange-500/10 flex flex-col"
         >
-          <div class="flex items-center mb-3">
-            <div class="w-3 h-3 rounded-full mr-3" :class="getSkillColor(index).accent"></div>
-            <h3 class="text-lg font-bold" :class="getSkillColor(index).text">{{ skill.name }}</h3>
+          <div class="mb-8 border-b border-slate-800 pb-6 group-hover:border-orange-500/30 transition-colors">
+            <h3 class="text-2xl font-black text-white mb-2 group-hover:text-orange-500 transition-colors">
+              {{ category.title }}
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              {{ category.description }}
+            </p>
           </div>
-          <p class="text-sm" :class="getSkillColor(index).text.replace('800', '600')">{{ skill.level }}</p>
-          <div class="absolute bottom-4 right-4 text-xs font-mono opacity-20" :class="getSkillColor(index).text">
-            #{{ String(index + 1).padStart(2, '0') }}
+
+          <div class="grid grid-cols-2 gap-4 mt-auto">
+            <div
+              v-for="item in category.items"
+              :key="item.name"
+              class="bg-slate-800/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 border border-transparent hover:bg-slate-800 hover:border-slate-700 transition-all"
+            >
+              <img
+                :src="item.icon"
+                :alt="item.name"
+                class="w-10 h-10 filter grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110"
+              />
+              <span class="text-xs font-bold text-slate-400 group-hover:text-white transition-colors">
+                {{ item.name }}
+              </span>
+            </div>
           </div>
+
         </div>
+
       </div>
+
     </div>
   </section>
 </template>
