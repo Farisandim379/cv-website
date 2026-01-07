@@ -1,83 +1,56 @@
-<script setup>
-// Komponen SectionTitle sudah tidak digunakan di sini, bisa dihapus jika tidak ada keperluan lain.
-// import SectionTitle from './SectionTitle.vue';
-</script>
-
 <template>
-  <div class="bg-violet-50">
-    <div class="wave-container">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" class="block">
-        <path fill="#1e293b" fill-opacity="1" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,138.7C672,128,768,160,864,186.7C960,213,1056,235,1152,218.7C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-      </svg>
-    </div>
+  <div class="bg-slate-50 pt-20">
 
-    <footer id="kontak" class="relative py-20 bg-slate-900 text-white overflow-hidden">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(139,92,246,0.1),transparent_40%)] pointer-events-none"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_75%,rgba(168,85,247,0.1),transparent_40%)] pointer-events-none"></div>
+    <footer id="contact" class="bg-slate-900 rounded-t-[3rem] md:rounded-t-[4rem] pt-24 pb-10 px-6 relative overflow-hidden">
 
-      <div class="container mx-auto px-6 text-center relative z-10">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-orange-600/10 rounded-full blur-[100px] pointer-events-none"></div>
 
-        <div class="max-w-2xl mx-auto bg-slate-800/50 p-8 md:p-12 rounded-3xl border border-slate-700">
+      <div class="container mx-auto text-center relative z-10">
 
-          <div class="mb-4">
-            <h2 class="text-3xl md:text-4xl font-black text-white">Hubungi Saya</h2>
-            <div class="w-20 h-1 bg-gradient-to-r from-violet-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+        <h2 class="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight leading-tight">
+          Let's Work <br class="md:hidden" />
+          <span class="text-orange-500">Together.</span>
+        </h2>
+
+        <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
+          Punya ide proyek menarik atau ingin berkolaborasi? <br class="hidden md:block"/>
+          Get in touch with me.
+        </p>
+
+        <div class="flex flex-col md:flex-row justify-center gap-4 mb-20">
+          <a href="mailto:farisandi458@gmail.com" class="inline-flex items-center justify-center gap-3 px-10 py-5 bg-orange-500 text-white rounded-full font-bold text-lg hover:bg-orange-600 transition-all shadow-xl shadow-orange-500/20 hover:scale-105">
+            <span>✉️ Kirim Email</span>
+          </a>
+        </div>
+
+
+         <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500">
+
+          <p>&copy; {{ new Date().getFullYear() }} Faris Andi Muhammad. All rights reserved.</p>
+
+          <div class="flex items-center gap-6">
+
+            <a href="https://github.com/Farisandim379" target="_blank" class="flex items-center gap-2 hover:text-white transition-colors group">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:text-orange-500 transition-colors"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://linkedin.com/in/faris-andi-muhammad-5200ba2b9/" target="_blank" class="flex items-center gap-2 hover:text-white transition-colors group">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:text-blue-500 transition-colors"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a href="https://instagram.com" target="_blank" class="flex items-center gap-2 hover:text-white transition-colors group">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:text-pink-500 transition-colors"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              <span>Instagram</span>
+            </a>
+
           </div>
-
-          <p class="text-lg md:text-xl text-gray-300 mt-4 mb-8">
-            Saya selalu terbuka untuk diskusi, kolaborasi, atau sekadar bertukar sapa. Jangan ragu untuk terhubung.
-          </p>
-          <a href="mailto:farisandim@gmail.com" class="inline-block font-bold rounded-full text-white bg-gradient-to-r from-violet-600 to-purple-600 py-3 px-8 shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300">
-            Kirim Email
-          </a>
+          
         </div>
 
-        <div class="flex justify-center space-x-6 my-12">
-          <a href="https://github.com/Farisandim379" target="_blank" rel="noopener noreferrer" class="social-icon group">
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" />
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/in/faris-andi-muhammad-5200ba2b9/" target="_blank" rel="noopener noreferrer" class="social-icon group">
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-            </svg>
-          </a>
-        </div>
 
-        <div class="border-t border-slate-800 pt-8 text-gray-500 flex items-center justify-center space-x-2">
-          <span>&copy; {{ new Date().getFullYear() }} Dibuat dengan</span>
-          <svg class="w-5 h-5 text-red-500 animate-pulse-heart" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
-          </svg>
-          <span>oleh Faris Andi Muhammad</span>
-        </div>
       </div>
     </footer>
   </div>
 </template>
-
-<style scoped>
-/* Ini memastikan wave SVG menempel di bawah tanpa ada celah */
-.wave-container {
-  line-height: 0;
-}
-
-.social-icon {
-  @apply flex items-center justify-center w-12 h-12 bg-slate-800 rounded-full text-gray-400 transition-all duration-300;
-}
-
-.social-icon:hover {
-  @apply text-white bg-gradient-to-br from-violet-600 to-purple-500 scale-110 shadow-lg;
-}
-
-/* Animasi untuk ikon hati */
-@keyframes pulse-heart {
-  50% {
-    transform: scale(1.2);
-  }
-}
-.animate-pulse-heart {
-  animation: pulse-heart 1.5s ease-in-out infinite;
-}
-</style>

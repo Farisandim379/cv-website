@@ -1,116 +1,106 @@
 <script setup>
-import { ref } from 'vue';
-
-// Data profil sekarang statis (hardcoded), tidak lagi diambil dari API.
-const profile = ref({
-  name: 'Faris Andi M',
-  tagline: 'Mahasiswa Teknik Informatika yang bersemangat dalam pengembangan web dan desain antarmuka.',
-  // Path diperbarui sesuai dengan lokasi file Anda di folder /public
-  profileImage: 'foto/foto-profile.jpg'
-});
-
-// Logika loading, error, dan onMounted tidak lagi diperlukan.
+const profile = {
+  name: 'Faris',
+  role: 'Fullstack Web Developer',
+  description: 'Menciptakan pengalaman web yang interaktif dengan kode yang bersih.',
+  // Pastikan path gambar benar
+  image: '/foto/profile_picture.png',
+};
 </script>
 
 <template>
-  <section id="profil" class="relative bg-violet-50 min-h-screen flex items-center overflow-hidden">
-    <!-- Elemen Dekoratif Latar Belakang -->
-    <div class="absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-purple-400/15 to-pink-400/15 rounded-full blur-2xl animate-float"></div>
-    <div class="absolute top-1/3 right-20 w-24 h-24 bg-gradient-to-br from-violet-400/20 to-purple-400/20 rounded-2xl blur-xl animate-float-delayed"></div>
-    <div class="absolute bottom-32 left-1/4 w-40 h-40 bg-gradient-to-br from-blue-400/10 to-cyan-400/10 rounded-full blur-2xl animate-pulse"></div>
-    <div class="absolute bottom-20 right-10 w-28 h-28 bg-gradient-to-br from-pink-400/15 to-purple-400/15 rounded-3xl blur-xl animate-float"></div>
+  <section id="hero" class="min-h-screen bg-white relative overflow-hidden pt-32 pb-20">
 
-    <div class="container mx-auto px-6 py-20 relative z-10">
-      <div class="max-w-7xl mx-auto">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+      <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-orange-100 rounded-full blur-3xl opacity-50"></div>
+      <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-50 rounded-full blur-3xl opacity-50"></div>
+    </div>
 
-          <!-- Konten Teks -->
-          <div class="order-2 lg:order-1 text-center lg:text-left">
-            <!-- Kondisi loading dan error dihapus, langsung tampilkan konten utama -->
-            <div class="space-y-6">
-              <div class="inline-flex items-center px-4 py-2 bg-white/60 backdrop-blur-sm rounded-full text-sm font-medium text-violet-700 border border-violet-200/50 animate-fade-in-up" style="animation-delay: 100ms;">
-                <span class="w-2 h-2 bg-violet-500 rounded-full mr-2 animate-pulse"></span>
-                Tersedia untuk Kolaborasi
-              </div>
+    <div class="container mx-auto px-6 relative z-10 text-center">
 
-              <h1 class="text-5xl md:text-6xl lg:text-7xl font-black text-gray-800 leading-tight animate-fade-in-up" style="animation-delay: 200ms;">
-                Halo, Saya
-                <span class="block bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent mt-2">
-                  {{ profile.name }}
-                </span>
-              </h1>
-
-              <p class="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed animate-fade-in-up" style="animation-delay: 400ms;">
-                {{ profile.tagline }}
-              </p>
-
-              <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-6 animate-fade-in-up" style="animation-delay: 600ms;">
-                <a href="#kontak" class="group inline-flex items-center justify-center font-bold rounded-full text-white bg-gradient-to-r from-violet-600 to-purple-600 py-4 px-8 shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300">
-                  Hubungi Saya
-                  <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                </a>
-                <a href="#proyek" class="inline-flex items-center justify-center font-bold rounded-full text-violet-600 bg-white/80 backdrop-blur-sm py-4 px-8 border-2 border-violet-200 hover:bg-white hover:border-violet-300 hover:scale-105 transform transition-all duration-300 shadow-md hover:shadow-lg">
-                  Lihat Karya
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Gambar Profil -->
-          <div class="order-1 lg:order-2 flex justify-center animate-fade-in-up" style="animation-delay: 300ms;">
-            <div class="relative">
-              <div class="absolute -inset-8 bg-gradient-to-r from-violet-500 via-purple-500 to-pink-500 rounded-3xl blur-2xl opacity-30 animate-pulse-glow"></div>
-              <div class="absolute -inset-4 bg-gradient-to-r from-violet-400 to-purple-400 rounded-3xl blur-lg opacity-50 animate-spin-slow"></div>
-              <div class="relative p-2 bg-white rounded-3xl shadow-2xl">
-                <div class="relative overflow-hidden rounded-2xl">
-                  <img
-                    v-if="profile.profileImage"
-                    :src="profile.profileImage"
-                    alt="Foto Profil"
-                    class="w-80 h-80 md:w-96 md:h-96 rounded-2xl object-cover hover:scale-110 transition-transform duration-700"
-                  >
-                  <!-- Placeholder jika path gambar salah -->
-                  <div v-else class="w-80 h-80 md:w-96 md:h-96 rounded-2xl bg-gray-200 flex items-center justify-center">
-                    <svg class="w-24 h-24 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
+      <div class="inline-flex items-center gap-2 px-6 py-2 bg-white border border-gray-200 rounded-full shadow-sm mb-8 animate-bounce-slow">
+        <span class="text-orange-500">👋</span>
+        <span class="font-bold text-gray-800">Hello!</span>
       </div>
+
+      <h1 class="text-5xl md:text-7xl font-black text-slate-900 leading-tight tracking-tight mb-4">
+        I'm <span class="text-orange-600">{{ profile.name }},</span><br />
+        {{ profile.role }}
+      </h1>
+
+      <p class="text-slate-500 text-lg max-w-xl mx-auto mb-8">
+        {{ profile.description }}
+      </p>
+
+      <div class="flex items-center justify-center gap-6 mb-12">
+        <a href="https://github.com/Farisandim379" target="_blank" class="p-3 bg-gray-50 rounded-full text-slate-600 hover:text-white hover:bg-slate-900 transition-all shadow-sm hover:shadow-md hover:-translate-y-1" title="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        </a>
+
+        <a href="https://linkedin.com/in/faris-andi-muhammad-5200ba2b9/" target="_blank" class="p-3 bg-gray-50 rounded-full text-slate-600 hover:text-white hover:bg-blue-600 transition-all shadow-sm hover:shadow-md hover:-translate-y-1" title="LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+
+        <a href="https://instagram.com/fariis_andi" target="_blank" class="p-3 bg-gray-50 rounded-full text-slate-600 hover:text-white hover:bg-pink-600 transition-all shadow-sm hover:shadow-md hover:-translate-y-1" title="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+      </div>
+
+      <div class="relative max-w-5xl mx-auto mt-10 h-[500px] md:h-[600px] flex justify-center items-end">
+
+        <div class="absolute bottom-0 w-[350px] h-[350px] md:w-[500px] md:h-[500px] bg-orange-600 rounded-full z-0 translate-y-1/4"></div>
+
+        <img
+          :src="profile.image"
+          alt="Profile"
+          class="relative z-10 h-[400px] md:h-[550px] object-cover object-top hover:scale-105 transition-transform duration-500 drop-shadow-2xl mask-image-fade"
+        />
+
+        <div class="absolute left-4 md:left-10 top-1/3 z-20 hidden md:block">
+          <div class="bg-white p-6 rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 max-w-[220px] text-left hover:-translate-y-2 transition-transform">
+             <div class="text-4xl font-black text-slate-900 mb-2">Focus.</div>
+             <p class="text-slate-500 text-sm font-medium leading-tight mb-4">
+               Develop scalable web applications with the latest
+               <span class="text-orange-600 font-bold">Techstacks</span>
+             </p>
+             <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600">
+               ↗
+             </div>
+          </div>
+          <svg class="absolute -bottom-12 -right-12 w-16 h-16 text-slate-300" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+            <path d="M10,10 Q50,50 90,10" stroke-width="2" stroke-dasharray="5,5" />
+          </svg>
+        </div>
+
+        <div class="absolute right-4 md:right-10 top-1/4 z-20 hidden md:block">
+          <div class="bg-white p-5 rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 text-center hover:-translate-y-2 transition-transform">
+             <div class="flex justify-center gap-1 text-orange-500 mb-2">
+               <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+             </div>
+             <h3 class="text-3xl font-black text-slate-900">4 Projects</h3>
+             <p class="text-slate-400 text-xs font-bold uppercase tracking-wider mt-1">Completed</p>
+             <div class="w-12 h-1 bg-orange-500 mx-auto mt-4 rounded-full"></div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-10 z-30 flex items-center gap-2 p-2 bg-white/80 backdrop-blur-md border border-white/50 rounded-full shadow-2xl shadow-orange-900/10 transform translate-y-1/2">
+          <a href="#projects" class="px-8 py-3 bg-white hover:bg-orange-500 text-slate-900 rounded-full font-bold transition-all border border-gray-200">
+            Portofolio
+          </a>
+        </div>
+
+      </div>
+
     </div>
   </section>
 </template>
 
 <style scoped>
-/* Animasi Fade In Up yang lebih modern */
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
-.animate-fade-in-up { animation: fade-in-up 0.8s ease-out forwards; }
-
-/* Animasi untuk efek glow */
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.3; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.05); }
+.animate-bounce-slow {
+  animation: bounce-slow 3s infinite ease-in-out;
 }
-.animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
-
-/* Animasi rotasi lambat */
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-.animate-spin-slow { animation: spin-slow 20s linear infinite; }
-
-/* Animasi floating */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-}
-.animate-float { animation: float 6s ease-in-out infinite; }
-.animate-float-delayed { animation: float 6s ease-in-out infinite; animation-delay: 2s; }
 </style>
